@@ -1,0 +1,297 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayush Patel | CSE Undergrad & Developer</title>
+    <meta name="description" content="Portfolio of Ayush Patel, Computer Science and Engineering undergraduate at NIT Rourkela building efficient software with C and Python.">
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: '#0a0e17',
+                        surface: '#111827',
+                        borderSubtle: '#1f2937',
+                        accentCyan: '#38bdf8',
+                        accentEmerald: '#10b981',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Animations & Utility Styles -->
+    <style>
+        body {
+            background-color: #0a0e17;
+            color: #f3f4f6;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Subtle grid background pattern */
+        .bg-grid-pattern {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(31, 41, 55, 0.25) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(31, 41, 55, 0.25) 1px, transparent 1px);
+        }
+
+        /* Fade-in on scroll animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0e17;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+    </style>
+</head>
+<body class="bg-obsidian text-[#f3f4f6] antialiased selection:bg-accentCyan/20 selection:text-accentCyan">
+
+    <!-- Subtle ambient top glow -->
+    <div class="fixed inset-0 -z-10 bg-grid-pattern pointer-events-none"></div>
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-accentCyan/5 blur-[120px] rounded-full -z-10 pointer-events-none"></div>
+
+    <!-- ========================================== -->
+    <!-- 1. STICKY NAVBAR                           -->
+    <!-- ========================================== -->
+    <header class="sticky top-0 z-50 bg-obsidian/85 backdrop-blur-md border-b border-borderSubtle">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo -->
+                <a href="#about" class="font-mono text-base sm:text-lg font-semibold tracking-tight text-[#f3f4f6] hover:text-accentCyan transition-colors flex items-center gap-1">
+                    <span class="text-accentCyan">~/</span>ayush-patel<span class="w-2 h-4 bg-accentEmerald/80 inline-block ml-0.5 animate-pulse"></span>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-[#9ca3af]">
+                    <a href="#about" class="hover:text-[#f3f4f6] transition-colors">About</a>
+                    <a href="#skills" class="hover:text-[#f3f4f6] transition-colors">Skills</a>
+                    <a href="#projects" class="hover:text-[#f3f4f6] transition-colors">Projects</a>
+                    <a href="#education" class="hover:text-[#f3f4f6] transition-colors">Education</a>
+                    <a href="#contact" class="hover:text-[#f3f4f6] transition-colors">Contact</a>
+                    <a href="./resume.pdf" target="_blank" rel="noopener noreferrer"
+                       class="ml-2 px-4 py-2 rounded-lg font-mono text-xs font-medium text-accentCyan bg-accentCyan/10 border border-accentCyan/30 hover:bg-accentCyan/20 hover:border-accentCyan/60 transition-all">
+                        Resume ↗
+                    </a>
+                </nav>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation"
+                        class="md:hidden p-2 rounded-lg text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-surface border border-transparent hover:border-borderSubtle transition-colors">
+                    <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-surface/95 backdrop-blur-md border-b border-borderSubtle">
+            <div class="px-4 pt-2 pb-5 space-y-1">
+                <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-obsidian/60">About</a>
+                <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-obsidian/60">Skills</a>
+                <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-obsidian/60">Projects</a>
+                <a href="#education" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-obsidian/60">Education</a>
+                <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-[#9ca3af] hover:text-[#f3f4f6] hover:bg-obsidian/60">Contact</a>
+                <div class="pt-2">
+                    <a href="./resume.pdf" target="_blank" rel="noopener noreferrer"
+                       class="block w-full text-center px-4 py-2.5 rounded-lg font-mono text-xs font-medium text-accentCyan bg-accentCyan/10 border border-accentCyan/30 hover:bg-accentCyan/20 transition-all">
+                        Download Resume ↗
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- ========================================== -->
+        <!-- 2. HERO SECTION (id="about")               -->
+        <!-- ========================================== -->
+        <section id="about" class="pt-16 pb-20 sm:pt-24 sm:pb-28">
+            <div class="max-w-3xl">
+                <!-- Status Pill Badge -->
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-surface border border-borderSubtle mb-6">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accentEmerald opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-accentEmerald"></span>
+                    </span>
+                    <span class="font-mono text-xs text-accentEmerald tracking-wide">Seeking Software Engineering Summer Internships</span>
+                </div>
+
+                <!-- Large Title & Subtitle -->
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-[#f3f4f6] mb-3">
+                    Ayush Patel
+                </h1>
+                <p class="font-mono text-base sm:text-lg text-accentCyan font-medium mb-6">
+                    CSE Undergrad · NIT Rourkela
+                </p>
+
+                <!-- Bio Paragraph -->
+                <p class="text-base sm:text-lg text-[#9ca3af] leading-relaxed mb-8">
+                    Computer Science undergraduate at NIT Rourkela building efficient software with C and Python. Focused on data structures, algorithms, and backend development, with a strong interest in systems and problem-solving. Currently seeking a Software Engineering summer internship.
+                </p>
+
+                <!-- Primary CTA Buttons -->
+                <div class="flex flex-wrap items-center gap-4 mb-10">
+                    <a href="#projects"
+                       class="px-6 py-3 rounded-xl font-medium text-sm bg-accentCyan text-obsidian font-semibold hover:bg-sky-300 transition-all shadow-lg shadow-accentCyan/15">
+                        View Projects
+                    </a>
+                    <a href="#contact"
+                       class="px-6 py-3 rounded-xl font-medium text-sm bg-surface text-[#f3f4f6] border border-borderSubtle hover:border-accentCyan/50 hover:text-accentCyan transition-all">
+                        Get in Touch
+                    </a>
+                </div>
+
+                <!-- Social & Coding Icon Links Row -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <!-- GitHub -->
+                    <a href="https://github.com/Ayush24p" target="_blank" rel="noopener noreferrer"
+                       class="group relative p-3 rounded-xl bg-surface border border-borderSubtle text-[#9ca3af] hover:text-[#f3f4f6] hover:border-accentCyan/50 transition-all"
+                       aria-label="GitHub">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+                        </svg>
+                        <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2 py-1 rounded bg-surface border border-borderSubtle font-mono text-[11px] text-[#f3f4f6] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            GitHub
+                        </span>
+                    </a>
+
+                    <!-- LinkedIn -->
+                    <a href="https://www.linkedin.com/in/ayush-patel-3a94883b5" target="_blank" rel="noopener noreferrer"
+                       class="group relative p-3 rounded-xl bg-surface border border-borderSubtle text-[#9ca3af] hover:text-accentCyan hover:border-accentCyan/50 transition-all"
+                       aria-label="LinkedIn">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/>
+                        </svg>
+                        <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2 py-1 rounded bg-surface border border-borderSubtle font-mono text-[11px] text-[#f3f4f6] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            LinkedIn
+                        </span>
+                    </a>
+
+                    <!-- LeetCode -->
+                    <a href="https://share.google/fkQ2LzmPEWMcNypXq" target="_blank" rel="noopener noreferrer"
+                       class="group relative p-3 rounded-xl bg-surface border border-borderSubtle text-[#9ca3af] hover:text-amber-400 hover:border-amber-400/50 transition-all"
+                       aria-label="LeetCode">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                        <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2 py-1 rounded bg-surface border border-borderSubtle font-mono text-[11px] text-[#f3f4f6] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            LeetCode
+                        </span>
+                    </a>
+
+                    <!-- Codeforces -->
+                    <a href="https://share.google/duvNMU5wDJf96yz6F" target="_blank" rel="noopener noreferrer"
+                       class="group relative p-3 rounded-xl bg-surface border border-borderSubtle text-[#9ca3af] hover:text-accentEmerald hover:border-accentEmerald/50 transition-all"
+                       aria-label="Codeforces">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2 py-1 rounded bg-surface border border-borderSubtle font-mono text-[11px] text-[#f3f4f6] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            Codeforces
+                        </span>
+                    </a>
+
+                    <!-- Email -->
+                    <a href="mailto:ayush2470p@gmail.com"
+                       class="group relative p-3 rounded-xl bg-surface border border-borderSubtle text-[#9ca3af] hover:text-[#f3f4f6] hover:border-accentCyan/50 transition-all"
+                       aria-label="Email">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 px-2 py-1 rounded bg-surface border border-borderSubtle font-mono text-[11px] text-[#f3f4f6] opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
+                            Email
+                        </span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. TECHNICAL SKILLS SECTION (id="skills")  -->
+        <!-- ========================================== -->
+        <section id="skills" class="py-16 sm:py-20 border-t border-borderSubtle/70 reveal">
+            <div class="mb-10">
+                <p class="font-mono text-xs uppercase tracking-widest text-accentCyan mb-2">// 01. Capabilities</p>
+                <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-[#f3f4f6]">Technical Skills</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Card 1: Languages -->
+                <div class="p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-accentCyan/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-accentCyan/10 text-accentCyan">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-[#f3f4f6]">Languages</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-obsidian border border-borderSubtle text-[#f3f4f6]">C</span>
+                        <span class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-obsidian border border-borderSubtle text-[#f3f4f6]">Python</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Operating Systems -->
+                <div class="p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-accentCyan/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-accentEmerald/10 text-accentEmerald">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-semibold text-[#f3f4f6]">Operating Systems</h3>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-obsidian border border-borderSubtle text-[#f3f4f6]">Ubuntu (Linux)</span>
+                        <span class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-medium bg-obsidian border border-borderSubtle text-[#f3f4f6]">Windows</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Developer Tools -->
+                <div class="p-6 rounded-2xl bg-surface border border-borderSubtle hover:border-accentCyan/40 transition-colors">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="p-2.5 rounded-xl bg-accentCyan/10 text-accentCyan">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M11 4a2 2 0 114 0v1a1 1 0 001 1h3a1 1 0 011 1v3a1 1 0 01-1 1h-1a2 2 0 100 4h1a1 1 0 011 1v3a1 1 0 01-1 1h-3a1 1 0 01-1-1v-1a2 2 0 10-
